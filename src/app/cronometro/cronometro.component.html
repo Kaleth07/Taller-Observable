@@ -1,0 +1,32 @@
+<div class="main-wrapper">
+  <div class="glass-card">
+    <header>
+      <h1 class="gradient-text">Taller Observable frio</h1>
+    </header>
+
+    <div class="timer-section">
+      <div class="display-container" [class.running]="estaCorriendo">
+        <span class="number">{{ segundos }}</span>
+        <span class="unit">seg</span>
+      </div>
+
+      <div class="controls">
+        <button (click)="empezar()" [disabled]="estaCorriendo" class="btn btn-start">
+          <span class="icon">▶</span> Empezar
+        </button>
+        
+        <button (click)="pausar()" [disabled]="!estaCorriendo" class="btn btn-pause">
+          <span class="icon">⏸</span> Pausar
+        </button>
+        
+        <button (click)="reiniciar()" class="btn btn-reset">
+          <span class="icon">↺</span> Reiniciar
+        </button>
+      </div>
+    </div>
+
+    <footer>
+      <p>Estado del flujo: <strong>{{ estaCorriendo ? 'Activo ' : 'Inactivo' }}</strong></p>
+    </footer>
+  </div>
+</div>
